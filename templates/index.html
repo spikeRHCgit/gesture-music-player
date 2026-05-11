@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手势音乐播放器</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- 播放器主卡片 -->
+    <div class="player-card neu-raised">
+
+        <!-- 封面区域 -->
+        <div class="album-art neu-inset">
+            <div class="album-icon" id="albumIcon">♫</div>
+        </div>
+
+        <!-- 曲目信息 -->
+        <div class="track-info">
+            <div class="track-name" id="trackName">未加载曲目</div>
+            <div class="track-artist" id="trackArtist">手势音乐播放器</div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="progress-section">
+            <span class="time-label" id="currentTime">0:00</span>
+            <div class="progress-bar neu-inset" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-knob neu-raised" id="progressKnob"></div>
+            </div>
+            <span class="time-label" id="totalTime">0:00</span>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button class="btn-control neu-btn" id="btnPrev" title="上一曲">
+                <span class="btn-icon">⏮</span>
+            </button>
+            <button class="btn-play neu-btn" id="btnToggle" title="播放/暂停">
+                <span class="btn-icon" id="playIcon">▶</span>
+            </button>
+            <button class="btn-control neu-btn" id="btnNext" title="下一曲">
+                <span class="btn-icon">⏭</span>
+            </button>
+        </div>
+
+        <!-- 音量条 -->
+        <div class="volume-section">
+            <span class="volume-icon" id="volumeIcon">🔊</span>
+            <div class="volume-bar neu-inset" id="volumeBar">
+                <div class="volume-fill" id="volumeFill"></div>
+                <div class="volume-knob neu-raised" id="volumeKnob"></div>
+            </div>
+            <span class="volume-label" id="volumeLabel">50%</span>
+        </div>
+
+        <!-- 手势状态 -->
+        <div class="gesture-status">
+            <span class="gesture-dot" id="gestureDot"></span>
+            <span class="gesture-text" id="gestureText">等待手势...</span>
+        </div>
+
+    </div>
+
+    <!-- 摄像头小窗 -->
+    <div class="camera-container neu-inset">
+        <div class="camera-label">手势识别</div>
+        <img class="camera-feed" id="cameraFeed" src="/video_feed" alt="摄像头">
+    </div>
+
+    <!-- 依赖 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/js/app.js"></script>
+
+</body>
+</html>
